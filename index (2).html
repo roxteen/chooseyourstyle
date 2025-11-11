@@ -1,0 +1,930 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой Стиль</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            background-color: white;
+            min-height: 100vh;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        
+        /* Верхняя панель */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 15px;
+            background-color: white;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .greeting h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .greeting p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .icons {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .icons i {
+            font-size: 1.3rem;
+            color: #555;
+        }
+        
+        /* Быстрый доступ */
+        .quick-access {
+            padding: 20px 15px;
+            background-color: #f8f9fa;
+        }
+        
+        .daily-outfit {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            border-radius: 15px;
+            padding: 20px;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .daily-outfit h2 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .daily-outfit p {
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+        
+        .outfit-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 10px 15px;
+            border-radius: 25px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background-color: white;
+            color: #6a11cb;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid white;
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        /* Основная навигация */
+        .main-nav {
+            padding: 20px 15px;
+        }
+        
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .nav-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .nav-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .nav-card i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #6a11cb;
+        }
+        
+        .nav-card h3 {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        
+        /* Рекомендации */
+        .recommendations {
+            padding: 20px 15px;
+        }
+        
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        
+        see-all{
+            font-size: 0.9rem;
+            color: #6a11cb;
+            text-decoration: none;
+        }
+        
+        .recommendations-scroll {
+            display: flex;
+            overflow-x: auto;
+            gap: 15px;
+            padding-bottom: 10px;
+        }
+        
+        .recommendations-scroll::-webkit-scrollbar {
+            height: 5px;
+        }
+        
+        .recommendations-scroll::-webkit-scrollbar-thumb {
+            background: #ddd;
+            border-radius: 10px;
+        }
+        
+        .recommendation-card {
+            min-width: 150px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .recommendation-img {
+            height: 120px;
+            background-color: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .recommendation-img i {
+            font-size: 2rem;
+            color: #aaa;
+        }
+        
+        .recommendation-info {
+            padding: 10px;
+        }
+        
+        .recommendation-info h4 {
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        
+        .recommendation-info p {
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
+        /* СТРАНИЦА СТИЛЕЙ */
+        .page-header {
+            padding: 20px 15px;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .page-header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        /* Стили одежды */
+        .styles-section {
+            padding: 20px 15px;
+        }
+        
+        .styles-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        
+        .style-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .style-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        
+        .style-header {
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .style-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #6a11cb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .style-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .style-content {
+            padding: 15px;
+        }
+        
+        .style-description {
+            margin-bottom: 15px;
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        .style-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .feature-tag {
+            background-color: #f0f2ff;
+            color: #6a11cb;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .style-examples {
+            display: flex;
+            overflow-x: auto;
+            gap: 10px;
+            padding-bottom: 10px;
+        }
+        
+        .style-examples::-webkit-scrollbar {
+            height: 5px;
+        }
+        
+        .style-examples::-webkit-scrollbar-thumb {
+            background: #ddd;
+            border-radius: 10px;
+        }
+        
+        .example-img {
+            min-width: 100px;
+            height: 120px;
+            border-radius: 10px;
+            background-color: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #aaa;
+            font-size: 2rem;
+        }
+        
+        /* Кнопка назад */
+        .back-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px;
+            background-color: white;
+            border-top: 1px solid #eee;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .back-button:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .back-button i {
+            color: #6a11cb;
+        }
+        
+        .back-button span {
+            color: #6a11cb;
+            font-weight: 600;
+        }
+        
+        /* Нижняя панель */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            max-width: 480px;
+            margin: 0 auto;
+            background-color: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 0;
+            border-top: 1px solid #eee;
+            z-index: 100;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #777;
+            font-size: 0.8rem;
+        }
+        
+        .nav-item.active {
+            color: #6a11cb;
+        }
+        
+        .nav-item i {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+        
+        .content {
+            padding-bottom: 80px;
+        }
+        
+        /* Скрытие элементов */
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Главная страница -->
+    <div class="container" id="main-page">
+        <div class="content">
+            <!-- Верхняя панель -->
+            <div class="top-bar">
+                <div class="greeting">
+                    <h1>Добрый день, Анна!</h1>
+                    <p>Готовы создать новый образ?</p>
+                </div>
+                <div class="icons">
+                    <i class="fas fa-search"></i>
+                    <i class="fas fa-bell"></i>
+                </div>
+            </div>
+            
+            <!-- Быстрый доступ -->
+            <div class="quick-access">
+                <div class="daily-outfit">
+                    <h2>Образ дня</h2>
+                    <p>Элегантный повседневный образ на основе ваших предпочтений и текущей погоды.</p>
+                    <div class="outfit-actions">
+                        <button class="btn btn-primary">Подобрать похожий</button>
+                        <button class="btn btn-outline">Сохранить в мой стиль</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Основная навигация -->
+            <div class="main-nav">
+                <div class="nav-grid">
+                    <div class="nav-card">
+                        <i class="fas fa-tshirt"></i>
+                        <h3>Мой Гардероб</h3>
+                    </div>
+                    <div class="nav-card">
+                        <i class="fas fa-magic"></i>
+                        <h3>Подбор Образа</h3>
+                    </div>
+                    <div class="nav-card" id="styles-inspiration">
+                        <i class="fas fa-lightbulb"></i>
+                        <h3>Стили и Вдохновение</h3>
+                    </div>
+                    <div class="nav-card">
+                        <i class="fas fa-heart"></i>
+                        <h3>Мои Образы</h3>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Персонализированные рекомендации -->
+            <div class="recommendations">
+                <div class="section-title">
+                    <span>Вам может понравиться</span>
+                    <a href="#" class="see-all">Все</a>
+                </div>
+                
+                <div class="recommendations-scroll">
+                    <div class="recommendation-card">
+                        <div class="recommendation-img">
+                            <i class="fas fa-vest"></i>
+                        </div>
+                        <div class="recommendation-info">
+                            <h4>Новые тренды</h4>
+                            <p>Актуальные вещи и стили</p>
+                        </div>
+                    </div>
+                    
+                    <div class="recommendation-card">
+                        <div class="recommendation-img">
+                            <i class="fas fa-sync-alt"></i>
+                        </div>
+                        <div class="recommendation-info">
+                            <h4>Идеи для вашей одежды</h4>
+                            <p>Комбинируйте вещи по-новому</p>
+                        </div>
+                    </div>
+                    
+                    <div class="recommendation-card">
+                        <div class="recommendation-img">
+                            <i class="fas fa-sun"></i>
+                        </div>
+                        <div class="recommendation-info">
+                            <h4>Летние луки</h4>
+                            <p>Подборка по сезону</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Дополнительная секция рекомендаций -->
+            <div class="recommendations">
+                <div class="section-title">
+                    <span>Идеи для вашего гардероба</span>
+                    <a href="#" class="see-all">Все</a>
+                </div>
+                
+                <div class="recommendations-scroll">
+                    <div class="recommendation-card">
+                        <div class="recommendation-img">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div class="recommendation-info">
+                            <h4>На собеседование</h4>
+                            <p>Деловые образы</p>
+                        </div>
+                    </div>
+                    
+                    <div class="recommendation-card">
+                        <div class="recommendation-img">
+                            <i class="fas fa-umbrella-beach"></i>
+                        </div>
+                        <div class="recommendation-info">
+                            <h4>Отпускные образы</h4>
+                            <p>Стиль для отдыха</p>
+                        </div>
+                    </div>
+                    
+                    <div class="recommendation-card">
+                        <div class="recommendation-img">
+                            <i class="fas fa-glass-cheers"></i>
+                        </div>
+                        <div class="recommendation-info">
+                            <h4>Вечерние наряды</h4>
+                            <p>Для особых случаев</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Нижняя панель навигации -->
+        <div class="bottom-nav">
+            <a href="#" class="nav-item active">
+                <i class="fas fa-home"></i>
+                <span>Главная</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-th-large"></i>
+                <span>Каталог</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-star"></i>
+                <span>Избранное</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-user"></i>
+                <span>Профиль</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Страница стилей и вдохновения -->
+    <div class="container hidden" id="styles-page">
+        <div class="content">
+            <!-- Верхняя панель -->
+            <div class="top-bar">
+                <div class="greeting">
+                    <h1>Стили и Вдохновение</h1>
+                    <p>Исследуйте популярные стили одежды</p>
+                </div>
+                <div class="icons">
+                    <i class="fas fa-search" id="styles-search"></i>
+                    <i class="fas fa-bookmark" id="styles-bookmark"></i>
+                </div>
+            </div>
+            
+            <!-- Заголовок страницы -->
+            <div class="page-header">
+                <h1>Актуальные стили</h1>
+                <p>Откройте для себя новые направления в моде</p>
+            </div>
+            
+            <!-- Стили одежды -->
+            <div class="styles-section">
+                <div class="styles-grid">
+                    <!-- Casual -->
+                    <div class="style-card">
+                        <div class="style-header">
+                            <div class="style-icon">
+                                <i class="fas fa-tshirt"></i>
+                            </div>
+                            <div class="style-title">Casual</div>
+                        </div>
+                        <div class="style-content">
+                            <div class="style-description">
+                                Повседневный комфортный стиль, идеальный для ежедневной носки. Сочетает удобство и простоту с современными трендами.
+                            </div>
+                            <div class="style-features">
+                                <span class="feature-tag">Джинсы</span>
+                                <span class="feature-tag">Футболки</span>
+                                <span class="feature-tag">Свитшоты</span>
+                                <span class="feature-tag">Кроссовки</span>
+                            </div>
+                            <div class="style-examples">
+                                <div class="example-img">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="example-img">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="example-img">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Old Money -->
+                    <div class="style-card">
+                        <div class="style-header">
+                            <div class="style-icon">
+                                <i class="fas fa-crown"></i>
+                            </div>
+                            <div class="style-title">Old Money</div>
+                        </div>
+                        <div class="style-content">
+                            <div class="style-description">
+                                Элегантный и сдержанный стиль, ассоциирующийся с аристократией и старыми деньгами. Качественные ткани, классические силуэты и минимализм.
+                            </div>
+                            <div class="style-features">
+                                <span class="feature-tag">Кашемир</span>
+                                <span class="feature-tag">Шелк</span>
+                                <span class="feature-tag">Классические костюмы</span>
+                                <span class="feature-tag">Лоферы</span>
+                            </div>
+                            <div class="style-examples">
+                                <div class="example-img">
+                                    <i class="fas fa-user-tie"></i>
+                                </div>
+                                <div class="example-img">
+                                    <i class="fas fa-user-tie"></i>
+                                </div>
+                                <div class="example-img">
+                                    <i class="fas fa-user-tie"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Indie Sleaze -->
+                    <div class="style-card">
+                        <div class="style-header">
+                            <div class="style-icon">
+                                <i class="fas fa-guitar"></i>
+                            </div>
+                            <div class="style-title">Indie Sleaze</div>
+                        </div>
+                        <div class="style-content">
+                            <div class="style-description">
+                                Стиль, вдохновленный инди-культурой 2000-х. Сочетает в себе небрежность, винтажные элементы и яркие акценты.
+                            </div>
+                            <div class="style-features">
+                                <span class="feature-tag">Винтаж</span>
+                                <span class="feature-tag">Кожаные куртки</span>
+                                <span class="feature-tag">Узкие джинсы</span>
+                                <span class="feature-tag">Ботинки Dr. Martens</span>
+                            </div>
+                            <div class="style-examples">
+                                <div class="example-img">
+                                    <i class="fas fa-music"></i>
+                                </div>
+                                <div class="example-img">
+                                    <i class="fas fa-music"></i>
+                                </div>
+                                <div class="example-img">
+                                    <i class="fas fa-music"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Drill -->
+                    <div class="style-card">
+                        <div class="style-header">
+                            <div class="style-icon">
+                                <i class="fas fa-microphone"></i>
+                            </div>
+                            <div class="style-title">Drill</div>
+                        </div>
+                        <div class="style-content">
+                            <div class="style-description">
+                                Уличный стиль, связанный с хип-хоп культурой. Практичная одежда темных тонов, спортивные элементы и функциональность.
+                            </div>
+                            <div class="style-features">
+                                <span class="feature-tag">Оверсайз</span>
+                                <span class="feature-tag">Спортивные костюмы</span>
+                                <span class="feature-tag">Баскетбольные майки</span>
+                                <span class="feature-tag">Кроссовки</span>
+                            </div>
+                            <div class="style-examples">
+                                <div class="example-img">
+                                    <i class="fas fa-headphones"></i>
+                                </div>
+                                <div class="example-img">
+                                    <i class="fas fa-headphones"></i>
+                                </div>
+                                <div class="example-img">
+                                    <i class="fas fa-headphones"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Y2K -->
+                    <div class="style-card">
+                        <div class="style-header">
+                            <div class="style-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <div class="style-title">Y2K</div>
+                            </div>
+                        <div class="style-content">
+                            <div class="style-description">
+                                Стиль начала 2000-х, отличающийся яркими цветами, блестящими тканями, заниженной талией и технологичными аксессуарами.
+                            </div>
+                            <div class="style-features">
+                                <span class="feature-tag">Блеск</span>
+                                <span class="feature-tag">Заниженная талия</span>
+                                <span class="feature-tag">Яркие цвета</span>
+                                <span class="feature-tag">Платформы</span>
+                            </div>
+                            <div class="style-examples">
+                                <div class="example-img">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <div class="example-img">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <div class="example-img">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Gorpcore -->
+                    <div class="style-card">
+                        <div class="style-header">
+                            <div class="style-icon">
+                                <i class="fas fa-hiking"></i>
+                            </div>
+                            <div class="style-title">Gorpcore</div>
+                        </div>
+                        <div class="style-content">
+                            <div class="style-description">
+                                Стиль, вдохновленный экипировкой для активного отдыха. Функциональная одежда, которая выглядит стильно и в городских условиях.
+                            </div>
+                            <div class="style-features">
+                                <span class="feature-tag">Флисовые кофты</span>
+                                <span class="feature-tag">Ветровки</span>
+                                <span class="feature-tag">Трекинговые ботинки</span>
+                                <span class="feature-tag">Рюкзаки</span>
+                            </div>
+                            <div class="style-examples">
+                                <div class="example-img">
+                                    <i class="fas fa-mountain"></i>
+                                </div>
+                                <div class="example-img">
+                                    <i class="fas fa-mountain"></i>
+                                </div>
+                                <div class="example-img">
+                                    <i class="fas fa-mountain"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sk8 -->
+                    <div class="style-card">
+                        <div class="style-header">
+                            <div class="style-icon">
+                                <i class="fas fa-skating"></i>
+                            </div>
+                            <div class="style-title">Sk8</div>
+                        </div>
+                        <div class="style-content">
+                            <div class="style-description">
+                                Стиль скейтбордистов, сочетающий удобство, практичность и бунтарский дух. Свободные силуэты, прочные ткани и узнаваемые бренды.
+                            </div>
+                            <div class="style-features">
+                                <span class="feature-tag">Широкие футболки</span>
+                                <span class="feature-tag">Скейтерские кеды</span>
+                                <span class="feature-tag">Бейсболки</span>
+                                <span class="feature-tag">Джинсы-карго</span>
+                            </div>
+                            <div class="style-examples">
+                                <div class="example-img">
+                                    <i class="fas fa-skateboard"></i>
+                                </div>
+                                <div class="example-img">
+                                    <i class="fas fa-skateboard"></i>
+                                </div>
+                                <div class="example-img">
+                                    <i class="fas fa-skateboard"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Кнопка назад -->
+            <div class="back-button" id="back-button">
+                <i class="fas fa-arrow-left"></i>
+                <span>Вернуться на главную</span>
+            </div>
+        </div>
+        
+        <!-- Нижняя панель навигации -->
+        <div class="bottom-nav">
+            <a href="#" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span>Главная</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-th-large"></i>
+                <span>Каталог</span>
+            </a>
+            <a href="#" class="nav-item active">
+                <i class="fas fa-lightbulb"></i>
+                <span>Стили</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-user"></i>
+                <span>Профиль</span>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const mainPage = document.getElementById('main-page');
+            const stylesPage = document.getElementById('styles-page');
+            const stylesInspirationCard = document.getElementById('styles-inspiration');
+            const backButton = document.getElementById('back-button');
+            
+            // Переход на страницу стилей
+            stylesInspirationCard.addEventListener('click', function() {
+                mainPage.classList.add('hidden');
+                stylesPage.classList.remove('hidden');
+            });
+            
+            // Возврат на главную страницу
+            backButton.addEventListener('click', function() {
+                stylesPage.classList.add('hidden');
+                mainPage.classList.remove('hidden');
+            });
+            
+            // Обработчики для иконок на странице стилей
+            const stylesSearch = document.getElementById('styles-search');
+            const stylesBookmark = document.getElementById('styles-bookmark');
+            
+            if (stylesSearch) {
+                stylesSearch.addEventListener('click', function() {
+                    alert('Поиск по стилям');
+                });
+            }
+            
+            if (stylesBookmark) {
+                stylesBookmark.addEventListener('click', function() {
+                    alert('Добавлено в закладки');
+                });
+            }
+            
+            // Остальные обработчики с главной страницы
+            const navCards = document.querySelectorAll('.nav-card');
+            navCards.forEach(card => {
+                if (card.id !== 'styles-inspiration') {
+                    card.addEventListener('click', function() {
+                        const title = this.querySelector('h3').textContent;
+                        alert(`Переход в раздел: ${title}`);
+                    });
+                }
+            });
+            
+            const recCards = document.querySelectorAll('.recommendation-card');
+            recCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const title = this.querySelector('h4').textContent;
+                    alert(`Открывается: ${title}`);
+                    });
+            });
+            
+            const similarBtn = document.querySelector('.btn-primary');
+            const saveBtn = document.querySelector('.btn-outline');
+            
+            similarBtn.addEventListener('click', function() {
+                alert('Подбираем похожие образы...');
+            });
+            
+            saveBtn.addEventListener('click', function() {
+                alert('Образ сохранен в "Мои Образы"');
+            });
+            
+            const searchIcons = document.querySelectorAll('.fa-search');
+            const bellIcon = document.querySelector('.fa-bell');
+            
+            searchIcons.forEach(icon => {
+                if (icon.id !== 'styles-search') {
+                    icon.addEventListener('click', function() {
+                        alert('Открывается поиск');
+                    });
+                }
+            });
+            
+            if (bellIcon) {
+                bellIcon.addEventListener('click', function() {
+                    alert('Показываем уведомления');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
